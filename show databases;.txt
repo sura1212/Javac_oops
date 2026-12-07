@@ -1,0 +1,105 @@
+show databases;
+create database student_db;
+USE student_db;
+CREATE TABLE students (
+    student_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_name VARCHAR(100),
+    email VARCHAR(100) UNIQUE,
+    department VARCHAR(50),
+    age INT,
+    marks DECIMAL(5,2)
+);
+INSERT INTO students (student_name, email, department, age, marks)
+VALUES
+('Rahul Sharma', 'rahul@gmail.com', 'CSE', 20, 85.50),
+('Priya Reddy', 'priya@gmail.com', 'ECE', 19, 91.25),
+('Arjun Kumar', 'arjun@gmail.com', 'MECH', 21, 78.00),
+('Sneha Patel', 'sneha@gmail.com', 'CSE', 20, 88.75),
+('Vikram Singh', 'vikram@gmail.com', 'EEE', 22, 82.40),
+('Anjali Devi', 'anjali@gmail.com', 'ECE', 19, 95.60),
+('Kiran Rao', 'kiran@gmail.com', 'IT', 21, 76.90),
+('Pooja Verma', 'pooja@gmail.com', 'CSE', 20, 89.30),
+('Ramesh Gupta', 'ramesh@gmail.com', 'MECH', 22, 72.50),
+('Divya Nair', 'divya@gmail.com', 'IT', 19, 93.80);
+SELECT * FROM students;
+<---------------------------------------------------------------------->
+CREATE DATABASE company_db;
+USE company_db;
+CREATE TABLE employees (
+    employee_id INT AUTO_INCREMENT PRIMARY KEY,
+    employee_name VARCHAR(100),
+    designation VARCHAR(50),
+    department VARCHAR(50),
+    salary DECIMAL(10,2),
+    joining_date DATE
+);
+INSERT INTO employees
+(employee_name, designation, department, salary, joining_date)
+VALUES
+('Ravi Kumar', 'Software Engineer', 'IT', 55000.00, '2022-01-15'),
+('Priya Sharma', 'HR Executive', 'HR', 45000.00, '2021-03-10'),
+('Arjun Reddy', 'Team Lead', 'IT', 75000.00, '2020-07-20'),
+('Sneha Gupta', 'Accountant', 'Finance', 50000.00, '2022-05-12'),
+('Vikram Singh', 'Manager', 'Sales', 85000.00, '2019-11-01'),
+('Anjali Patel', 'Data Analyst', 'IT', 62000.00, '2023-02-18'),
+('Kiran Rao', 'Marketing Executive', 'Marketing', 48000.00, '2021-09-25'),
+('Pooja Verma', 'Software Engineer', 'IT', 58000.00, '2022-08-08'),
+('Ramesh Naidu', 'Sales Executive', 'Sales', 47000.00, '2023-01-05'),
+('Divya Nair', 'Financial Analyst', 'Finance', 65000.00, '2020-12-14');
+SELECT * FROM employees;
+<------------------------------------------------------------------------------>
+CREATE DATABASE inventory_db;
+USE inventory_db;
+CREATE TABLE products (
+    product_id INT AUTO_INCREMENT PRIMARY KEY,
+    product_name VARCHAR(100),
+    category VARCHAR(50),
+    price DECIMAL(10,2),
+    quantity INT,
+    supplier VARCHAR(100)
+);
+INSERT INTO products
+(product_name, category, price, quantity, supplier)
+VALUES
+('Laptop', 'Electronics', 55000.00, 15, 'Tech Solutions'),
+('Smartphone', 'Electronics', 25000.00, 30, 'Mobile World'),
+('Headphones', 'Accessories', 1500.00, 50, 'Audio Hub'),
+('Keyboard', 'Accessories', 800.00, 40, 'Computer Mart'),
+('Mouse', 'Accessories', 500.00, 60, 'Computer Mart'),
+('Printer', 'Electronics', 12000.00, 10, 'Print Zone'),
+('Office Chair', 'Furniture', 4500.00, 20, 'Furniture House'),
+('Desk', 'Furniture', 7000.00, 12, 'Furniture House'),
+('Pen Drive', 'Storage', 600.00, 100, 'Tech Solutions'),
+('External Hard Disk', 'Storage', 4500.00, 25, 'Data Store');
+SELECT * FROM products;
+SELECT product_name, price
+FROM products;
+<----------------------------------------------------------------->
+CREATE DATABASE hospital_db;
+USE hospital_db;
+CREATE TABLE patients (
+    patient_id INT AUTO_INCREMENT PRIMARY KEY,
+    patient_name VARCHAR(100),
+    age INT,
+    gender VARCHAR(20),
+    disease VARCHAR(100),
+    doctor_name VARCHAR(100),
+    admission_date DATE
+);
+INSERT INTO patients
+(patient_name, age, gender, disease, doctor_name, admission_date)
+VALUES
+('Rahul Sharma', 25, 'Male', 'Fever', 'Dr. Ramesh', '2026-01-10'),
+('Priya Reddy', 30, 'Female', 'Diabetes', 'Dr. Anitha', '2026-01-12'),
+('Arjun Kumar', 40, 'Male', 'Heart Disease', 'Dr. Srinivas', '2026-01-15'),
+('Sneha Patel', 22, 'Female', 'Asthma', 'Dr. Kavitha', '2026-01-18'),
+('Vikram Singh', 35, 'Male', 'Cancer', 'Dr. Mahesh', '2026-01-20'),
+('Anjali Devi', 28, 'Female', 'Migraine', 'Dr. Suresh', '2026-01-22'),
+('Kiran Rao', 50, 'Male', 'Hypertension', 'Dr. Lakshmi', '2026-01-25'),
+('Pooja Verma', 18, 'Female', 'Typhoid', 'Dr. Ramesh', '2026-01-28'),
+('Ramesh Gupta', 45, 'Male', 'Arthritis', 'Dr. Srinivas', '2026-02-01'),
+('Divya Nair', 32, 'Female', 'Pneumonia', 'Dr. Anitha', '2026-02-05');
+
+SELECT * FROM patients;
+
+SELECT patient_name, disease FROM patients;
