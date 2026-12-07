@@ -1,0 +1,119 @@
+CREATE TABLE departments (
+    department_id INT PRIMARY KEY,
+    department_name VARCHAR(100)
+);
+
+CREATE TABLE employee_details (
+    employee_id INT PRIMARY KEY,
+    email VARCHAR(100) UNIQUE,
+    employee_name VARCHAR(100) NOT NULL,
+    age INT CHECK(age >= 18),
+    salary DECIMAL(10,2) DEFAULT 15000,
+    department_id INT,
+    FOREIGN KEY(department_id)
+    REFERENCES departments(department_id)
+);
+
+
+INSERT INTO employee_details
+VALUES(101,'ravi@gmail.com','Ravi',25,25000,1);
+
+INSERT INTO employee_details
+VALUES(102,'ravi@gmail.com','Arjun',24,30000,1);
+
+INSERT INTO employee_details
+VALUES(103,'kiran@gmail.com',NULL,23,25000,1);
+
+INSERT INTO employee_details
+VALUES(104,'test@gmail.com','Test',16,20000,1);
+
+INSERT INTO employee_details(employee_id,email,employee_name,age,department_id)
+VALUES(105,'divya@gmail.com','Divya',22,2);
+DELETE FROM departments
+WHERE department_id=1;
+
+
+CREATE DATABASE training_institute_db;
+USE training_institute_db;
+
+CREATE TABLE students(
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(100),
+    email VARCHAR(100) UNIQUE,
+    phone VARCHAR(15),
+    department_id INT,
+    admission_date DATE
+);
+
+CREATE TABLE courses(
+    course_id INT PRIMARY KEY,
+    course_name VARCHAR(100),
+    course_fee DECIMAL(10,2),
+    duration_months INT
+);
+
+CREATE TABLE trainers(
+    trainer_id INT PRIMARY KEY,
+    trainer_name VARCHAR(100),
+    specialization VARCHAR(100),
+    salary DECIMAL(10,2)
+);
+
+CREATE TABLE enrollments(
+    enrollment_id INT PRIMARY KEY,
+    student_id INT,
+    course_id INT,
+    trainer_id INT,
+    enrollment_date DATE,
+    amount_paid DECIMAL(10,2),
+    status VARCHAR(30),
+    FOREIGN KEY(student_id) REFERENCES students(student_id),
+    FOREIGN KEY(course_id) REFERENCES courses(course_id),
+    FOREIGN KEY(trainer_id) REFERENCES trainers(trainer_id)
+);
+
+
+SELECT s.student_name
+FROM students s
+JOIN enrollments e ON s.student_id=e.student_id
+JOIN courses c ON e.course_id=c.course_id
+WHERE c.course_name='Java Full Stack';
+SELECT s.student_name,c.course_name,t.trainer_name
+FROM students s
+JOIN enrollments e ON s.student_id=e.student_id
+JOIN courses c ON e.course_id=c.course_id
+JOIN trainers t ON e.trainer_id=t.trainer_id;
+
+SELECT SUM(amount_paid) AS total_fees
+FROM enrollments;
+SELECT *
+FROM enrollments
+WHERE status='Pending';
+
+SELECT c.course_name,COUNT(*) AS total_students
+FROM enrollments e
+JOIN courses c ON e.course_id=c.course_id
+GROUP BY c.course_name;
+SELECT t.trainer_name,COUNT(*) AS total_students
+FROM trainers t
+JOIN enrollments e ON t.trainer_id=e.trainer_id
+GROUP BY t.trainer_name
+ORDER BY total_students DESC
+LIMIT 1;
+SELECT c.course_name,COUNT(*) AS total_students
+FROM enrollments e
+JOIN courses c ON e.course_id=c.course_id
+GROUP BY c.course_name
+HAVING COUNT(*)>3;
+SELECT s.student_name
+FROM students s
+LEFT JOIN enrollments e
+ON s.student_id=e.student_id
+WHERE e.enrollment_id IS NULL;
+
+SELECT s.student_name,
+       (c.course_fee-e.amount_paid) AS pending_fee
+FROM students s
+JOIN enrollments e ON s.student_id=e.student_id
+JOIN courses c ON e.course_id=c.course_id
+WHERE e.amount_paid<c.course_fee;
