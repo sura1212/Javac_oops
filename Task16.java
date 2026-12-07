@@ -33,7 +33,7 @@ class PartTimeDeliveryEmployee extends  DeliveryEmployee{
 
     }
     void display(){
-        System.out.println("salary="+this.salary)
+        System.out.println("salary="+this.salary);
     }
 }
 public class Task16 {
